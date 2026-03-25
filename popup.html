@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BulkyGen</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <button id="closeBtn" class="close-btn" title="Close panel">✕</button>
+
+    <header>
+      <div class="header-top">
+        <img src="icons/BulkyGen.png" alt="BulkyGen Logo" class="logo-img">
+        <div class="header-buttons">
+          <button id="buyCodeBtn" class="buy-code-btn" title="Buy Source Code">🛒 Buy Code</button>
+          <button id="donateBtn" class="donate-btn" title="Support Us">💝 Donate</button>
+        </div>
+      </div>
+      <div class="generator-selector">
+        <label for="generatorSelect">Generator:</label>
+        <div class="custom-select-wrapper">
+          <div class="custom-select" id="customSelect">
+            <div class="select-trigger">
+              <span class="platform-icon whisk-icon">🎨</span>
+              <span>Whisk</span>
+            </div>
+            <div class="select-options" id="selectOptions">
+              <div class="option" data-value="whisk">
+                <span class="platform-icon whisk-icon">🎨</span>
+                <span>Whisk</span>
+              </div>
+              <div class="option" data-value="flow">
+                <span class="platform-icon flow-icon">🌊</span>
+                <span>Flow</span>
+              </div>
+              <div class="option" data-value="metaai">
+                <span class="platform-icon meta-icon">🤖</span>
+                <span>Meta AI</span>
+              </div>
+              <div class="option" data-value="grok">
+                <span class="platform-icon grok-icon">🧠</span>
+                <span>Grok</span>
+              </div>
+              <div class="option" data-value="digen">
+                <span class="platform-icon digen-icon">🎬</span>
+                <span>DIGEN AI</span>
+              </div>
+              <div class="option" data-value="gentube">
+                <span class="platform-icon">🧪</span>
+                <span>Gentube</span>
+              </div>
+            </div>
+          </div>
+          <select id="generatorSelect" class="generator-dropdown" style="display: none;">
+            <option value="whisk" selected>Whisk</option>
+            <option value="flow">Flow</option>
+            <option value="metaai">Meta AI</option>
+            <option value="grok">Grok</option>
+            <option value="digen">DIGEN AI</option>
+            <option value="gentube">Gentube</option>
+          </select>
+        </div>
+        <button id="goToGeneratorBtn" class="btn btn-whisk">
+          <span class="status-dot" id="statusIndicator"></span>
+          Open
+        </button>
+      </div>
+    </header>
+
+    <div class="stats-section">
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">Generated</span>
+          <span class="stat-value" id="generatedCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Remaining</span>
+          <span class="stat-value" id="remainingCount">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <label for="promptInput">Enter Prompts (one per line)</label>
+      <textarea id="promptInput"
+        placeholder="Example:&#10;A futuristic city at sunset&#10;A cute cat wearing sunglasses&#10;Abstract colorful patterns"
+        rows="8"></textarea>
+    </div>
+
+    <div class="section">
+      <label for="delayInput">Delay Between Generations (seconds)</label>
+      <input type="number" id="delayInput" min="1" max="60" value="2" placeholder="2">
+    </div>
+
+    <div class="button-group">
+      <button id="startBtn" class="btn btn-primary">
+        <span class="btn-icon">▶</span>
+        Start Generation
+      </button>
+      <button id="resumeBtn" class="btn btn-resume" style="display: none;">
+        <span class="btn-icon">▶</span>
+        Resume
+      </button>
+      <button id="refreshBtn" class="btn btn-outline-white" title="Clear all data permanently">
+        <span class="btn-icon">🗑️</span>
+        Reset All
+      </button>
+      <button id="stopBtn" class="btn btn-secondary">
+        <span class="btn-icon">⏹</span>
+        Stop
+      </button>
+    </div>
+
+    <div class="history-section">
+      <div class="queue-header">
+        <h3>Queue</h3>
+        <div class="queue-header-actions">
+          <button id="downloadZipBtn" class="btn-header-action" title="Download as ZIP">
+            <span class="btn-icon">📦</span> ZIP
+          </button>
+          <button id="clearBtn" class="btn-header-action" title="Clear queue history">
+            <span class="btn-icon">🧹</span> Clear
+          </button>
+        </div>
+      </div>
+      <div id="queueList" class="queue-list"></div>
+    </div>
+
+    <footer>
+      <p>Make sure you're on a supported page (Whisk, Flow, Meta AI, Grok, DIGEN AI, or Gentube) before starting</p>
+      <p>Made with ❤️ by Binaya Rijal</p>
+    </footer>
+  </div>
+
+  <div id="imageModal" class="modal" style="display:none;" aria-hidden="true">
+    <div class="modal-backdrop" data-action="close"></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" title="Close" data-action="close">✕</button>
+      <div class="modal-image-wrap">
+        <img id="modalImage" alt="Preview" />
+      </div>
+      <div id="modalThumbs" class="modal-thumbs"></div>
+    </div>
+  </div>
+
+  <div id="donateModal" class="modal" style="display:none;" aria-hidden="true">
+    <div class="modal-backdrop" data-action="close-donate"></div>
+    <div class="modal-card donate-modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" title="Close" data-action="close-donate">✕</button>
+      <div class="donate-content">
+        <h2>Support BulkyGen 💝</h2>
+        <p>Scan the QR code to donate and support development!</p>
+        <img src="icons/donate.jpeg" alt="Donation QR Code" class="donate-qr" />
+        OR: TBcafQxQuuB3PUzNHAdSf5huAkmWgdmez9 (Trx-as Network)
+        <p class="thank-you">Thank you for your support! 🙏</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="ext.js"></script>
+  <script src="image_store.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>

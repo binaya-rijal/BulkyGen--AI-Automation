@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "BulkyGen- AI Automation for Images and Videos",
+  "version": "1.3.0",
+  "description": "Automate bulk image generation on Google Whisk, Meta AI, Grok, and DIGEN AI",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "sidePanel",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://labs.google/*",
+    "https://meta.ai/*",
+    "https://www.meta.ai/*",
+    "https://grok.com/*",
+    "https://*.grok.com/*",
+    "https://assets.grok.com/*",
+    "https://imagine-public.x.ai/*",
+    "https://*.x.ai/*",
+    "https://*.wasabisys.com/*",
+    "https://*.amazonaws.com/*",
+    "https://*.fbsbx.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.facebook.com/*",
+    "https://*.twimg.com/*",
+    "https://*.r2.dev/*",
+    "https://digen.ai/*",
+    "https://gentube.app/*",
+    "https://www.gentube.app/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/BulkyGen.png",
+      "32": "icons/BulkyGen.png",
+      "48": "icons/BulkyGen.png",
+      "128": "icons/BulkyGen.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://labs.google/fx/tools/whisk/*",
+        "https://labs.google/fx/tools/flow/*",
+        "https://meta.ai/*",
+        "https://www.meta.ai/*",
+        "https://grok.com/*",
+        "https://digen.ai/*",
+        "https://gentube.app/*",
+        "https://www.gentube.app/*"
+      ],
+      "js": [
+        "ext.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "image_store.js",
+        "ext.js",
+        "icons/*"
+      ],
+      "matches": [
+        "https://labs.google/*",
+        "https://meta.ai/*",
+        "https://www.meta.ai/*",
+        "https://grok.com/*",
+        "https://digen.ai/*",
+        "https://gentube.app/*",
+        "https://www.gentube.app/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/BulkyGen.png",
+    "32": "icons/BulkyGen.png",
+    "48": "icons/BulkyGen.png",
+    "128": "icons/BulkyGen.png"
+  }
+}
